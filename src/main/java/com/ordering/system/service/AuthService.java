@@ -40,6 +40,11 @@ public class AuthService {
         if (userRepository.findByUsername(request.getUsername()).isPresent()) {
             throw new RuntimeException("Username already exists!");
         }
+        
+        if (request.getRole().equalsIgnoreCase("ADMIN")) {
+            throw new RuntimeException(
+                "Cannot register as Admin. Contact your administrator.");
+        }
 
         User user = new User();
         user.setUsername(request.getUsername());
